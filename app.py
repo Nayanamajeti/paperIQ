@@ -37,6 +37,12 @@ st.markdown(
         padding: 1.2rem;
         border-radius: 6px;
         margin: 1rem 0;
+        color: #0f172a !important;
+    }
+    .answer-box p, .answer-box li, .answer-box span,
+    .answer-box strong, .answer-box h1, .answer-box h2,
+    .answer-box h3, .answer-box h4 {
+        color: #0f172a !important;
     }
     .source-tag {
         background-color: #1a5276;
@@ -60,6 +66,12 @@ st.markdown(
         border-left: 5px solid #1a5276;
         padding: 0.5rem 0 0.5rem 0.75rem;
         margin-bottom: 0.25rem;
+        color: #0f172a !important;
+    }
+    .brief-card p, .brief-card li, .brief-card span,
+    .brief-card strong, .brief-card h1, .brief-card h2,
+    .brief-card h3, .brief-card h4 {
+        color: #0f172a !important;
     }
     .brief-card-novelty   { border-left-color: #1a5276; }
     .brief-card-findings  { border-left-color: #27ae60; }
@@ -216,12 +228,19 @@ with tab_ask:
                 "What are the key findings and results?",
                 "What limitations do the authors acknowledge?",
             ]
+            def _set_question(q: str) -> None:
+                st.session_state["question_input"] = q
+
             cols = st.columns(2)
             for i, q in enumerate(sample_questions):
                 with cols[i % 2]:
-                    if st.button(q, use_container_width=True, key=f"sample_{i}"):
-                        st.session_state["question_input"] = q
-                        st.rerun()
+                    st.button(
+                        q,
+                        use_container_width=True,
+                        key=f"sample_{i}",
+                        on_click=_set_question,
+                        args=(q,),
+                    )
 
 # ═══════════════════════════════════════════════════════════════
 # TAB 2 — Paper Brief
