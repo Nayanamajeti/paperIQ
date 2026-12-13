@@ -13,7 +13,8 @@ from embeddings import get_embeddings
 load_dotenv()
 
 # ─── LLM config ───────────────────────────────────────────────
-LLM_MODEL = "gemini-2.5-flash"
+# Set GEMINI_MODEL in .env to override without changing code.
+LLM_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
 # ─── Domain-agnostic Q&A prompt ───────────────────────────────
 PROMPT_TEMPLATE = """
